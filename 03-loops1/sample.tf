@@ -11,6 +11,6 @@ resource "aws_instance" "web" {
 
 
   tags = {
-    Name = "web-${count.index}"
+    Name = "web-${count.index +1}"
   }
 }
