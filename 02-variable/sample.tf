@@ -44,3 +44,10 @@ output "map2" {
   value = var.map1["name"]
 }
 
+variable "x2" {}
+
+variable "x3" {}
+
+output "x3" {
+  value = var.x3
+}
