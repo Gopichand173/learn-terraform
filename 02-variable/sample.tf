@@ -51,3 +51,9 @@ variable "x3" {}
 output "x3" {
   value = var.x3
 }
+
+variable "x4" {}
+
+output "x4" {
+  value = var.x4
+}
