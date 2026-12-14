@@ -6,6 +6,16 @@ provider "vault" {
 
 variable "token"{}
 
-data "vault_generic_secret" "vault" {
+data "vault_generic_secret" "sample" {
   path = "secret/kv/demo"
+}
+
+output "secret" {
+  value = data.vault_generic_secret.sample
+  sensitive = true
+}
+
+resource "local_file" "foo" {
+  content  = data.vault_generic_secret.sample.data["mypass"]
+  filename = "/tmp/secret"
 }
